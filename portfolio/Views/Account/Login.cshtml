@@ -1,0 +1,28 @@
+@model LoginForm
+@{
+    ViewData["Title"] = "Editor sign-in";
+    ViewData["Page"] = "login";
+}
+<!-- Sign in to the EDITOR side. The password lives in User Secrets, not in the repository. -->
+<div class="page-head">
+    <span class="section-tag">// RESTRICTED AREA</span>
+    <h1 class="section-title">Editor sign-in</h1>
+    <p class="lead">The editor side adds, edits and deletes courses, projects and images. Visitors stay on the viewer side.</p>
+</div>
+<form class="form" asp-action="Login" method="post" style="max-width: 460px;">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="ReturnUrl" />
+    <div class="field">
+        <label asp-for="Password"></label>
+        <input asp-for="Password" autocomplete="current-password" autofocus />
+        <span asp-validation-for="Password" class="text-danger"></span>
+    </div>
+    <div class="actions">
+        <button class="btn" type="submit">Sign in</button>
+        <a class="btn btn-ghost" href="/">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
