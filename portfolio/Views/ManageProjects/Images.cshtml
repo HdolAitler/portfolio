@@ -1,0 +1,37 @@
+@model Project
+@{
+    ViewData["Title"] = "Images";
+    ViewData["Page"] = "editor";
+}
+<!-- EDITOR: the images of one project, each with its own Delete button. -->
+<div class="editor-banner"><span>⚙ EDITOR MODE · IMAGES</span><a asp-controller="Projects" asp-action="Details" asp-route-id="@Model.ProjectId">See it as a visitor ⟶</a></div>
+<h1 class="section-title">Images of “@Model.Title”</h1>
+<p class="muted">To add images or change their order, use <a asp-action="Edit" asp-route-id="@Model.ProjectId">Edit project</a> (one link per line).</p>
+@if (Model.Images.Count == 0)
+{
+    <p class="empty">This project has no images.</p>
+}
+else
+{
+    <div class="table-wrap">
+        <table class="table">
+            <thead><tr><th>#</th><th>Preview</th><th>URL</th><th></th></tr></thead>
+            <tbody>
+                @foreach (var image in Model.Images)
+                {
+                    <tr>
+                        <td>@image.SortOrder</td>
+                        <td><img src="@image.ImageUrl" alt="" style="width: 120px; aspect-ratio: 16/9; object-fit: cover;" /></td>
+                        <td style="word-break: break-all;">@image.ImageUrl</td>
+                        <td>
+                            <form asp-action="DeleteImage" asp-route-id="@image.ImageId" method="post">
+                                <button class="btn btn-small btn-red" type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+<div class="actions"><a class="btn btn-ghost" asp-action="Index">⟵ All projects</a></div>

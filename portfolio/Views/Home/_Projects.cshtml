@@ -1,0 +1,24 @@
+@model HomeViewModel
+<!-- PROJECTS: read from portfolio.project, with the first image of each -->
+<section id="projects" class="section reveal">
+    <span class="section-tag">// 05 · PROJECTS</span>
+    <h2 class="section-title">Laboratory activities &amp; projects</h2>
+    <!-- Search: sends ?search=... to ProjectsController.Index -->
+    <form class="search" asp-controller="Projects" asp-action="Index" method="get">
+        <input type="search" name="search" placeholder="Search projects, e.g. transaction, Python, SITNET2" aria-label="Search projects" />
+        <button class="btn" type="submit">Search</button>
+    </form>
+    @if (Model.Projects.Count == 0)
+    {
+        <p class="empty">No projects yet. Add them on the editor side.</p>
+    }
+    else
+    {
+        <div class="card-grid">
+            @foreach (var project in Model.Projects)
+            {
+                <partial name="_ProjectCard" model="project" />
+            }
+        </div>
+    }
+</section>

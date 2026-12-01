@@ -1,0 +1,20 @@
+@model Project
+@{
+    ViewData["Title"] = "Delete project";
+    ViewData["Page"] = "editor";
+}
+<div class="editor-banner"><span>⚙ EDITOR MODE · DELETE PROJECT</span></div>
+<h1 class="section-title">Delete “@Model.Title”?</h1>
+<div class="danger-box">
+    <dl class="details-list">
+        <dt>Course</dt><dd>@Model.CourseCode · @Model.CourseTitle</dd>
+        <dt>Title</dt><dd>@Model.Title</dd>
+        <dt>Images</dt><dd>@Model.Images.Count (they will be deleted too)</dd>
+    </dl>
+</div>
+<form asp-action="Delete" asp-route-id="@Model.ProjectId" method="post">
+    <div class="actions">
+        <button class="btn btn-red" type="submit">Yes, delete it</button>
+        <a class="btn btn-ghost" asp-action="Index">Cancel</a>
+    </div>
+</form>

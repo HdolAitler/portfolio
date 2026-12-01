@@ -1,0 +1,45 @@
+@model Project
+<!-- The project form, shared by Create and Edit.
+     Saving runs in ONE transaction: the project and every image, or nothing. -->
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="field">
+    <label asp-for="CourseId"></label>
+    <select asp-for="CourseId" asp-items="ViewBag.Courses">
+        <option value="">— choose a course —</option>
+    </select>
+    <span asp-validation-for="CourseId" class="text-danger"></span>
+</div>
+<div class="field">
+    <label asp-for="Title"></label>
+    <input asp-for="Title" />
+    <span asp-validation-for="Title" class="text-danger"></span>
+</div>
+<div class="field">
+    <label asp-for="Summary"></label>
+    <textarea asp-for="Summary" rows="5"></textarea>
+    <span asp-validation-for="Summary" class="text-danger"></span>
+</div>
+<div class="field">
+    <label asp-for="Technologies"></label>
+    <input asp-for="Technologies" placeholder="C#, ASP.NET Core MVC, PostgreSQL" />
+    <span class="hint">Separate them with commas.</span>
+    <span asp-validation-for="Technologies" class="text-danger"></span>
+</div>
+<div class="field">
+    <label asp-for="CompletedOn"></label>
+    <!-- asp-format writes the date the way <input type="date"> needs it -->
+    <input asp-for="CompletedOn" type="date" asp-format="{0:yyyy-MM-dd}" />
+    <span asp-validation-for="CompletedOn" class="text-danger"></span>
+</div>
+<div class="field">
+    <label asp-for="VideoUrl"></label>
+    <input asp-for="VideoUrl" placeholder="https://www.youtube.com/watch?v=..." />
+    <span asp-validation-for="VideoUrl" class="text-danger"></span>
+</div>
+<div class="field">
+    <label asp-for="ImageUrlsText"></label>
+    <textarea asp-for="ImageUrlsText" class="urls" placeholder="https://xxxx.supabase.co/storage/v1/object/public/portfolio/screen1.png"></textarea>
+    <span class="hint">One public image link per line (Supabase Storage or GitHub). Google Drive, Facebook and OneDrive links do not display.
+        If the same link appears twice, nothing is saved.</span>
+    <span asp-validation-for="ImageUrlsText" class="text-danger"></span>
+</div>

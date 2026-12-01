@@ -1,0 +1,34 @@
+@model List<Project>
+@{
+    ViewData["Title"] = "Editor · Projects";
+    ViewData["Page"] = "editor";
+}
+<!-- EDITOR: every project, with buttons to add, edit, manage images and delete. -->
+<div class="editor-banner"><span>⚙ EDITOR MODE · PROJECTS</span><a href="/#projects">See it as a visitor ⟶</a></div>
+<h1 class="section-title">Projects</h1>
+<div class="actions" style="margin: 0 0 18px;"><a class="btn" asp-action="Create">+ Add a project</a></div>
+<div class="table-wrap">
+    <table class="table">
+        <thead><tr><th>Course</th><th>Title</th><th>Completed</th><th>Video</th><th></th></tr></thead>
+        <tbody>
+            @foreach (var project in Model)
+            {
+                <tr>
+                    <td class="nowrap"><b>@project.CourseCode</b></td>
+                    <td><a asp-controller="Projects" asp-action="Details" asp-route-id="@project.ProjectId">@project.Title</a></td>
+                    <td class="nowrap">@(project.CompletedOn?.ToString("yyyy-MM-dd") ?? "—")</td>
+                    <td>@(project.VideoUrl == null ? "—" : "▶")</td>
+                    <td class="nowrap">
+                        <a class="btn btn-small" asp-action="Edit" asp-route-id="@project.ProjectId">Edit</a>
+                        <a class="btn btn-small btn-ghost" asp-action="Images" asp-route-id="@project.ProjectId">Images</a>
+                        <a class="btn btn-small btn-red" asp-action="Delete" asp-route-id="@project.ProjectId">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+@if (Model.Count == 0)
+{
+    <p class="empty">No projects yet.</p>
+}

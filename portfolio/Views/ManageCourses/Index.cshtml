@@ -19,6 +19,7 @@
                     <td class="nowrap">@course.SchoolYear</td>
                     <td>@course.ProjectCount</td>
                     <td class="nowrap">
+                        <a class="btn btn-small btn-ghost" asp-controller="ManageProjects" asp-action="Create" asp-route-courseId="@course.CourseId">+ Project</a>
                         <a class="btn btn-small" asp-action="Edit" asp-route-id="@course.CourseId">Edit</a>
                         <a class="btn btn-small btn-red" asp-action="Delete" asp-route-id="@course.CourseId">Delete</a>
                     </td>

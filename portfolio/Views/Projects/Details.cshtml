@@ -1,0 +1,71 @@
+@model Project
+@{
+    ViewData["Title"] = Model.Title;
+    ViewData["Page"] = "project";
+
+    // Turn a YouTube link into the address of an embeddable player (given in the exam's Annex).
+    var videoId = System.Text.RegularExpressions.Regex.Match(Model.VideoUrl ?? "", @"(?:v=|youtu\.be/|shorts/)([A-Za-z0-9_-]{11})").Groups[1].Value;
+}
+<!-- VIEWER: one project, its images and its video (read-only). -->
+<div class="page-head">
+    <div class="breadcrumb">
+        <a href="/#projects">PROJECTS</a> /
+        <a asp-controller="Courses" asp-action="Details" asp-route-id="@Model.CourseId">@Model.CourseCode</a> /
+        @Model.Title
+    </div>
+    <span class="section-tag">@Model.CourseCode · @Model.CourseTitle</span>
+    <h1 class="section-title">@Model.Title</h1>
+    <div class="meta-row">
+        @if (Model.CompletedOn != null)
+        {
+            <span><b>Completed:</b> @Model.CompletedOn.Value.ToString("MMMM d, yyyy")</span>
+        }
+        <span><b>Images:</b> @Model.Images.Count</span>
+    </div>
+    <p class="lead">@Model.Summary</p>
+    @if (!string.IsNullOrWhiteSpace(Model.Technologies))
+    {
+        <ul class="tags">
+            @foreach (var tech in Model.Technologies.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+            {
+                <li class="tag">@tech</li>
+            }
+        </ul>
+    }
+</div>
+
+<section class="section reveal">
+    <h2 style="font-size: 20px;">Screenshots</h2>
+    @if (Model.Images.Count == 0)
+    {
+        <p class="empty">No images for this project yet.</p>
+    }
+    else
+    {
+        <div class="gallery">
+            @foreach (var image in Model.Images)
+            {
+                <a href="@image.ImageUrl" target="_blank" rel="noopener">
+                    <img src="@image.ImageUrl" alt="@Model.Title, image @image.SortOrder" loading="lazy" />
+                </a>
+            }
+        </div>
+    }
+</section>
+
+<section class="section reveal">
+    <h2 style="font-size: 20px;">Video</h2>
+    @if (videoId != "")
+    {
+        <div class="video-frame">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/@videoId" title="Project demo" allowfullscreen></iframe>
+        </div>
+    }
+    else
+    {
+        <p class="empty">No video for this project yet.</p>
+    }
+    <div class="actions">
+        <a class="btn btn-ghost" asp-controller="Courses" asp-action="Details" asp-route-id="@Model.CourseId">⟵ Back to @Model.CourseCode</a>
+    </div>
+</section>

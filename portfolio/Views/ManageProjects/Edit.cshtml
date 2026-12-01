@@ -1,0 +1,20 @@
+@model Project
+@{
+    ViewData["Title"] = "Edit project";
+    ViewData["Page"] = "editor";
+}
+<div class="editor-banner"><span>⚙ EDITOR MODE · EDIT PROJECT</span></div>
+<h1 class="section-title">Edit “@Model.Title”</h1>
+<form class="form" asp-action="Edit" asp-route-id="@Model.ProjectId" method="post">
+    <input type="hidden" asp-for="ProjectId" />
+    <partial name="_Form" model="Model" />
+    <div class="actions">
+        <button class="btn" type="submit">Save changes</button>
+        <a class="btn btn-ghost" asp-action="Images" asp-route-id="@Model.ProjectId">Manage images one by one</a>
+        <a class="btn btn-ghost" asp-action="Index">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
