@@ -198,3 +198,44 @@
     #c-body, #c-shards, .pad-ring, .visor-scan { animation: none !important; }
 }
 
+/* RESPONSIVE-START */
+/* ---------- Tablet and phone: a small floating helper in the corner ---------- */
+@media (max-width: 1180px) {
+    .companion-bubble { font-size: 15px; }
+}
+
+@media (max-width: 900px) {
+    .companion-dock {
+        position: fixed;
+        top: auto;
+        right: 10px;
+        bottom: 10px;
+        z-index: 40;
+        width: 128px;
+        height: auto;
+        padding: 0;
+    }
+    .companion-svg { max-height: 230px; }
+    .companion-plate small { display: none; }
+    .companion-plate { font-size: 10px; }
+    /* The bubble opens to the left of the small companion. */
+    .companion-bubble {
+        position: absolute;
+        right: 110%;
+        bottom: 45%;
+        width: min(62vw, 260px);
+        min-height: 0;
+        font-size: 14px;
+        clip-path: none;
+        padding-bottom: 12px;
+    }
+    /* Tap the companion to hide or show the bubble. */
+    .companion.bubble-hidden .companion-bubble { display: none; }
+    .content { padding-bottom: 120px; }
+}
+
+@media (max-width: 560px) {
+    .companion-dock { width: 96px; }
+    .companion-svg { max-height: 175px; }
+}
+/* RESPONSIVE-END */
