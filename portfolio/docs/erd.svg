@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="Segoe UI, Arial, sans-serif" font-size="14">
+  <!-- ERD of the portfolio schema · Chen notation with crow's-foot marks (as in the lecture) -->
+  <rect width="1200" height="760" fill="#ffffff"/>
+  <text x="600" y="34" text-anchor="middle" font-size="20" font-weight="bold">ERD · schema portfolio</text>
+  <text x="600" y="56" text-anchor="middle" font-size="13" fill="#555">rectangle = entity · diamond = relationship · oval = attribute · underlined = primary key · crow's foot = many · bar = one / must · circle = may</text>
+
+  <g stroke="#222" stroke-width="1.5" fill="none">
+    <!-- attribute lines: COURSE -->
+    <line x1="170" y1="330" x2="90" y2="230"/><line x1="170" y1="330" x2="190" y2="210"/>
+    <line x1="170" y1="330" x2="60" y2="420"/><line x1="170" y1="330" x2="120" y2="500"/><line x1="170" y1="330" x2="250" y2="500"/>
+    <!-- attribute lines: PROJECT -->
+    <line x1="600" y1="330" x2="500" y2="200"/><line x1="600" y1="330" x2="600" y2="175"/><line x1="600" y1="330" x2="710" y2="200"/>
+    <line x1="600" y1="330" x2="470" y2="480"/><line x1="600" y1="330" x2="600" y2="510"/><line x1="600" y1="330" x2="730" y2="480"/>
+    <!-- attribute lines: PROJECT_IMAGE -->
+    <line x1="1030" y1="330" x2="960" y2="220"/><line x1="1030" y1="330" x2="1110" y2="220"/><line x1="1030" y1="330" x2="1040" y2="470"/>
+    <!-- attribute lines: CONTACT_MESSAGE -->
+    <line x1="600" y1="660" x2="370" y2="640"/><line x1="600" y1="660" x2="420" y2="725"/><line x1="600" y1="660" x2="790" y2="725"/><line x1="600" y1="660" x2="840" y2="640"/><line x1="600" y1="660" x2="600" y2="735"/>
+
+    <!-- relationship lines -->
+    <line x1="250" y1="330" x2="330" y2="330"/><line x1="430" y1="330" x2="520" y2="330"/>
+    <line x1="680" y1="330" x2="760" y2="330"/><line x1="860" y1="330" x2="950" y2="330"/>
+  </g>
+
+  <!-- ===== crow's-foot marks ===== -->
+  <g stroke="#b00030" stroke-width="2" fill="none">
+    <!-- COURSE end of "contains": two bars (one, must) -->
+    <line x1="262" y1="320" x2="262" y2="340"/><line x1="272" y1="320" x2="272" y2="340"/>
+    <!-- PROJECT end of "contains": circle (may) + crow's foot (many) -->
+    <circle cx="496" cy="330" r="6" fill="#fff"/>
+    <line x1="505" y1="330" x2="520" y2="318"/><line x1="505" y1="330" x2="520" y2="342"/><line x1="505" y1="330" x2="520" y2="330"/>
+    <!-- PROJECT end of "shows": two bars (one, must) -->
+    <line x1="692" y1="320" x2="692" y2="340"/><line x1="702" y1="320" x2="702" y2="340"/>
+    <!-- PROJECT_IMAGE end of "shows": circle (may) + crow's foot (many) -->
+    <circle cx="926" cy="330" r="6" fill="#fff"/>
+    <line x1="935" y1="330" x2="950" y2="318"/><line x1="935" y1="330" x2="950" y2="342"/><line x1="935" y1="330" x2="950" y2="330"/>
+  </g>
+
+  <!-- ===== entities ===== -->
+  <g stroke="#222" stroke-width="2" fill="#efe6ff">
+    <rect x="90" y="305" width="160" height="50"/>
+    <rect x="520" y="305" width="160" height="50"/>
+    <rect x="950" y="305" width="160" height="50"/>
+    <rect x="500" y="635" width="200" height="50"/>
+  </g>
+  <g font-weight="bold" text-anchor="middle" font-size="15">
+    <text x="170" y="336">COURSE</text>
+    <text x="600" y="336">PROJECT</text>
+    <text x="1030" y="336">PROJECT_IMAGE</text>
+    <text x="600" y="666">CONTACT_MESSAGE</text>
+  </g>
+
+  <!-- ===== relationships ===== -->
+  <g stroke="#222" stroke-width="2" fill="#fff4f6">
+    <polygon points="380,295 430,330 380,365 330,330"/>
+    <polygon points="810,295 860,330 810,365 760,330"/>
+  </g>
+  <g text-anchor="middle" font-style="italic">
+    <text x="380" y="335">contains</text>
+    <text x="810" y="335">shows</text>
+  </g>
+
+  <!-- ===== attributes ===== -->
+  <g stroke="#222" stroke-width="1.5" fill="#fff">
+    <ellipse cx="90" cy="215" rx="62" ry="22"/><ellipse cx="200" cy="195" rx="50" ry="22"/>
+    <ellipse cx="60" cy="440" rx="55" ry="22"/><ellipse cx="120" cy="515" rx="70" ry="22"/><ellipse cx="265" cy="515" rx="70" ry="22"/>
+
+    <ellipse cx="490" cy="185" rx="65" ry="22"/><ellipse cx="600" cy="160" rx="45" ry="22"/><ellipse cx="720" cy="185" rx="58" ry="22"/>
+    <ellipse cx="460" cy="495" rx="72" ry="22"/><ellipse cx="600" cy="525" rx="62" ry="22"/><ellipse cx="745" cy="495" rx="72" ry="22"/>
+
+    <ellipse cx="950" cy="205" rx="58" ry="22"/><ellipse cx="1115" cy="205" rx="62" ry="22"/><ellipse cx="1040" cy="485" rx="62" ry="22"/>
+
+    <ellipse cx="340" cy="635" rx="70" ry="22"/><ellipse cx="410" cy="735" rx="72" ry="22"/><ellipse cx="600" cy="740" rx="42" ry="18"/>
+    <ellipse cx="800" cy="735" rx="58" ry="22"/><ellipse cx="870" cy="635" rx="60" ry="22"/>
+  </g>
+  <g text-anchor="middle" font-size="13">
+    <text x="90" y="220" text-decoration="underline">course_id</text><text x="200" y="200">code (UQ)</text>
+    <text x="60" y="445">title</text><text x="120" y="520">description</text><text x="265" y="520">school_year</text>
+
+    <text x="490" y="190" text-decoration="underline">project_id</text><text x="600" y="165">title</text><text x="720" y="190">summary</text>
+    <text x="460" y="500">technologies</text><text x="600" y="530">video_url</text><text x="745" y="500">completed_on</text>
+
+    <text x="950" y="210" text-decoration="underline">image_id</text><text x="1115" y="210">image_url</text><text x="1040" y="490">sort_order</text>
+
+    <text x="340" y="640" text-decoration="underline">message_id</text><text x="410" y="740">sender_name</text><text x="600" y="745">email</text>
+    <text x="800" y="740">body</text><text x="870" y="640">sent_at</text>
+  </g>
+
+  <!-- reading the relationships -->
+  <g font-size="12.5" fill="#333">
+    <text x="270" y="290">1 · must</text>
+    <text x="440" y="290">many · may</text>
+    <text x="700" y="290">1 · must</text>
+    <text x="870" y="290">many · may</text>
+  </g>
+</svg>
