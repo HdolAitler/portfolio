@@ -1,0 +1,20 @@
+@model ContactMessage
+@{
+    ViewData["Title"] = "Contact";
+    ViewData["Page"] = "contact";
+}
+<!-- VIEWER: the contact form on its own page (shown again here when the form has errors). -->
+<div class="page-head">
+    <div class="breadcrumb"><a href="/#contact">CONTACT</a> / MESSAGE</div>
+    <h1 class="section-title">Send me a message</h1>
+</div>
+@if (TempData["Sent"] != null)
+{
+    <div class="flash flash-ok" data-flash="ok">✔ @TempData["Sent"]</div>
+}
+<partial name="_ContactForm" model="Model" />
+<div class="actions"><a class="btn btn-ghost" href="/">⟵ Back to the portfolio</a></div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,17 @@
+@model HomeViewModel
+<!-- CONTACT: contact information, social links and the contact form -->
+<section id="contact" class="section reveal">
+    <span class="section-tag">// 06 · CONTACT</span>
+    <h2 class="section-title">Let's connect</h2>
+    <div class="contact-grid">
+        <ul class="contact-list">
+            <li><a href="mailto:@PersonalInfo.Email"><span class="icon">MAIL</span>@PersonalInfo.Email</a></li>
+            <li><a href="@PersonalInfo.GitHubUrl" target="_blank" rel="noopener"><span class="icon">GIT</span>github.com/@PersonalInfo.GitHubUser</a></li>
+            <li><a href="@PersonalInfo.FacebookUrl" target="_blank" rel="noopener"><span class="icon">FB</span>Facebook</a></li>
+            <li><a href="@PersonalInfo.LinkedInUrl" target="_blank" rel="noopener"><span class="icon">IN</span>LinkedIn</a></li>
+            <li><span class="item"><span class="icon">LOC</span>@PersonalInfo.Location</span></li>
+        </ul>
+        <!-- The form posts to ContactController, which saves it in portfolio.contact_message. -->
+        <partial name="_ContactForm" model="Model.Contact" />
+    </div>
+</section>

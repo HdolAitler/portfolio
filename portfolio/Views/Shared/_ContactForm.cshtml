@@ -1,0 +1,21 @@
+@model ContactMessage
+<!-- The contact form. Checked in the browser (jQuery validation) and again on the server. -->
+<form class="form" asp-controller="Contact" asp-action="Index" method="post" style="max-width: none;">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="field">
+        <label asp-for="SenderName"></label>
+        <input asp-for="SenderName" autocomplete="name" />
+        <span asp-validation-for="SenderName" class="text-danger"></span>
+    </div>
+    <div class="field">
+        <label asp-for="Email"></label>
+        <input asp-for="Email" type="email" autocomplete="email" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+    <div class="field">
+        <label asp-for="Body"></label>
+        <textarea asp-for="Body" rows="4"></textarea>
+        <span asp-validation-for="Body" class="text-danger"></span>
+    </div>
+    <button class="btn" type="submit">Send message ⟶</button>
+</form>
