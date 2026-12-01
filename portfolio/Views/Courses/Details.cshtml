@@ -1,0 +1,31 @@
+@model Course
+@{
+    ViewData["Title"] = Model.Code;
+    ViewData["Page"] = "course";
+    var projects = (List<Project>)ViewBag.Projects;
+}
+<!-- VIEWER: one course and its projects (read-only). -->
+<div class="page-head">
+    <div class="breadcrumb"><a href="/#courses">COURSES</a> / @Model.Code</div>
+    <span class="section-tag">@Model.Code · SY @Model.SchoolYear</span>
+    <h1 class="section-title">@Model.Title</h1>
+    <p class="lead">@Model.Description</p>
+</div>
+
+<section class="section reveal">
+    <h2 style="font-size: 20px;">Projects in this course (@projects.Count)</h2>
+    @if (projects.Count == 0)
+    {
+        <p class="empty">No projects for this course yet.</p>
+    }
+    else
+    {
+        <div class="card-grid">
+            @foreach (var project in projects)
+            {
+                <partial name="_ProjectCard" model="project" />
+            }
+        </div>
+    }
+    <div class="actions"><a class="btn btn-ghost" href="/#courses">⟵ All courses</a></div>
+</section>

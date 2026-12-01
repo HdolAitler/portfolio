@@ -1,0 +1,21 @@
+@model Project
+<!-- One project as a card. Used on the home page, a course's page and the search page. -->
+<a class="card" asp-controller="Projects" asp-action="Details" asp-route-id="@Model.ProjectId">
+    @if (Model.CoverImageUrl != null)
+    {
+        <img class="card-img" src="@Model.CoverImageUrl" alt="Screenshot of @Model.Title" loading="lazy" />
+    }
+    else
+    {
+        <div class="card-img card-img-empty">NO IMAGE YET</div>
+    }
+    <div class="card-body">
+        <span class="card-code">@Model.CourseCode</span>
+        <h3 class="card-title">@Model.Title</h3>
+        <p class="card-text">@(Model.Summary.Length > 140 ? Model.Summary.Substring(0, 140) + "…" : Model.Summary)</p>
+        <div class="card-foot">
+            <span>@(Model.CompletedOn?.ToString("MMM yyyy") ?? "")</span>
+            <span>Open →</span>
+        </div>
+    </div>
+</a>

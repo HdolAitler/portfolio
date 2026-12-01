@@ -1,0 +1,30 @@
+@model HomeViewModel
+<!-- COURSES: read from portfolio.course (CourseRepository.GetAllAsync) -->
+<section id="courses" class="section reveal">
+    <span class="section-tag">// 04 · COURSES</span>
+    <h2 class="section-title">Subjects I have studied</h2>
+    <p class="lead">Click a course to see the projects I made in it.</p>
+    @if (Model.Courses.Count == 0)
+    {
+        <p class="empty">No courses yet. Add them on the editor side.</p>
+    }
+    else
+    {
+        <div class="card-grid">
+            @foreach (var course in Model.Courses)
+            {
+                <a class="card" asp-controller="Courses" asp-action="Details" asp-route-id="@course.CourseId">
+                    <div class="card-body">
+                        <span class="card-code">@course.Code</span>
+                        <h3 class="card-title">@course.Title</h3>
+                        <p class="card-text">@course.Description</p>
+                        <div class="card-foot">
+                            <span>SY @course.SchoolYear</span>
+                            <span>@course.ProjectCount project(s) →</span>
+                        </div>
+                    </div>
+                </a>
+            }
+        </div>
+    }
+</section>

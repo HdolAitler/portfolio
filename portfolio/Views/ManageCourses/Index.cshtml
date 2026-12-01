@@ -1,0 +1,33 @@
+@model List<Course>
+@{
+    ViewData["Title"] = "Editor · Courses";
+    ViewData["Page"] = "editor";
+}
+<!-- EDITOR: every course, with buttons to add, edit and delete. -->
+<div class="editor-banner"><span>⚙ EDITOR MODE · COURSES</span><a href="/#courses">See it as a visitor ⟶</a></div>
+<h1 class="section-title">Courses</h1>
+<div class="actions" style="margin: 0 0 18px;"><a class="btn" asp-action="Create">+ Add a course</a></div>
+<div class="table-wrap">
+    <table class="table">
+        <thead><tr><th>Code</th><th>Title</th><th>School year</th><th>Projects</th><th></th></tr></thead>
+        <tbody>
+            @foreach (var course in Model)
+            {
+                <tr>
+                    <td class="nowrap"><b>@course.Code</b></td>
+                    <td>@course.Title</td>
+                    <td class="nowrap">@course.SchoolYear</td>
+                    <td>@course.ProjectCount</td>
+                    <td class="nowrap">
+                        <a class="btn btn-small" asp-action="Edit" asp-route-id="@course.CourseId">Edit</a>
+                        <a class="btn btn-small btn-red" asp-action="Delete" asp-route-id="@course.CourseId">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+@if (Model.Count == 0)
+{
+    <p class="empty">No courses yet.</p>
+}

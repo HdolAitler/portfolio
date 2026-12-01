@@ -1,0 +1,18 @@
+@model Course
+@{
+    ViewData["Title"] = "Add a course";
+    ViewData["Page"] = "editor";
+}
+<div class="editor-banner"><span>⚙ EDITOR MODE · NEW COURSE</span></div>
+<h1 class="section-title">Add a course</h1>
+<form class="form" asp-action="Create" method="post">
+    <partial name="_Form" model="Model" />
+    <div class="actions">
+        <button class="btn" type="submit">Save</button>
+        <a class="btn btn-ghost" asp-action="Index">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

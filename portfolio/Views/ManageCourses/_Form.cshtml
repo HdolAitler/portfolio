@@ -1,0 +1,25 @@
+@model Course
+<!-- The course form, shared by Create and Edit. -->
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="field">
+    <label asp-for="Code"></label>
+    <input asp-for="Code" placeholder="DBMWEB1" />
+    <span class="hint">Capital letters then a number. Must be unique.</span>
+    <span asp-validation-for="Code" class="text-danger"></span>
+</div>
+<div class="field">
+    <label asp-for="Title"></label>
+    <input asp-for="Title" />
+    <span asp-validation-for="Title" class="text-danger"></span>
+</div>
+<div class="field">
+    <label asp-for="SchoolYear"></label>
+    <input asp-for="SchoolYear" placeholder="2026-2027" />
+    <span class="hint">Two consecutive years. The database refuses, for example, 2026-2028.</span>
+    <span asp-validation-for="SchoolYear" class="text-danger"></span>
+</div>
+<div class="field">
+    <label asp-for="Description"></label>
+    <textarea asp-for="Description" rows="4"></textarea>
+    <span asp-validation-for="Description" class="text-danger"></span>
+</div>

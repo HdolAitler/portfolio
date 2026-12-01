@@ -1,0 +1,28 @@
+@model Course
+@{
+    ViewData["Title"] = "Delete " + Model.Code;
+    ViewData["Page"] = "editor";
+}
+<div class="editor-banner"><span>⚙ EDITOR MODE · DELETE COURSE</span></div>
+<h1 class="section-title">Delete @Model.Code?</h1>
+
+@if (ViewBag.Error != null)
+{
+    <!-- The database refused the delete (23503): shown as a message, not an error page. -->
+    <div class="flash flash-error">✖ @ViewBag.Error</div>
+}
+
+<div class="danger-box">
+    <dl class="details-list">
+        <dt>Code</dt><dd>@Model.Code</dd>
+        <dt>Title</dt><dd>@Model.Title</dd>
+        <dt>School year</dt><dd>@Model.SchoolYear</dd>
+        <dt>Projects</dt><dd>@Model.ProjectCount</dd>
+    </dl>
+</div>
+<form asp-action="Delete" asp-route-id="@Model.CourseId" method="post">
+    <div class="actions">
+        <button class="btn btn-red" type="submit">Yes, delete it</button>
+        <a class="btn btn-ghost" asp-action="Index">Cancel</a>
+    </div>
+</form>
