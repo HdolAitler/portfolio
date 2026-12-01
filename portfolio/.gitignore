@@ -1,0 +1,38 @@
+# ---------------------------------------------------------------
+# .gitignore · files Git must NOT upload to GitHub
+# ---------------------------------------------------------------
+
+# Build output (made again every time you build)
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+*.dll
+*.pdb
+
+# Editor and IDE settings that belong to one computer
+.vs/
+*.user
+*.suo
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+~$*
+.DS_Store
+Thumbs.db
+
+# Secrets: never upload passwords or connection strings.
+# (User Secrets are already stored OUTSIDE this folder; these are extra safety nets.)
+secrets.json
+appsettings.Local.json
+*.env
+.env*
+
+# NuGet packages folder (restored automatically)
+packages/
+*.nupkg
