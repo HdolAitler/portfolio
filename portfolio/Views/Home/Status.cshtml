@@ -1,0 +1,20 @@
+@{
+    int code = ViewBag.Code ?? 0;
+    ViewData["Title"] = code == 404 ? "Not found" : $"Error {code}";
+    ViewData["Page"] = code == 404 ? "notfound" : "error";
+}
+<!-- Shown for 404 and other status codes (Program.cs: UseStatusCodePagesWithReExecute). -->
+<div class="error-page">
+    <div class="error-code">@code</div>
+    @if (code == 404)
+    {
+        <h1>Page not found</h1>
+        <p class="lead" style="margin: 0 auto 24px;">There is nothing at this address. The course or project may have been deleted, or the id does not exist.</p>
+    }
+    else
+    {
+        <h1>Something went wrong</h1>
+        <p class="lead" style="margin: 0 auto 24px;">The server answered with code @code.</p>
+    }
+    <a class="btn" href="/">⟵ Back to the portfolio</a>
+</div>

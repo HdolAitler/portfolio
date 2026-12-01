@@ -1,0 +1,22 @@
+@model HomeViewModel
+<!-- HOME: introduction and welcome message -->
+<section id="home" class="section hero">
+    <div class="hero-hello">&gt; HELLO, WORLD. WELCOME TO MY PORTFOLIO</div>
+    <!-- data-text is copied by CSS to make the glitch effect -->
+    <h1 class="hero-name glitch" data-text="@PersonalInfo.FullName">@PersonalInfo.FullName</h1>
+    <p class="hero-tagline">@PersonalInfo.Tagline</p>
+    <p class="lead">
+        I build web applications on top of real databases. This portfolio itself is one of them:
+        every course and project you see here is read from my PostgreSQL database on Supabase.
+    </p>
+    <div class="hero-actions">
+        <a class="btn" href="#projects" data-section="projects">▶ View my projects</a>
+        <a class="btn btn-ghost" href="#contact" data-section="contact">Contact me</a>
+    </div>
+    <!-- These numbers are counted from the database. -->
+    <div class="stats">
+        <div class="stat"><b>@Model.Courses.Count</b><span>Courses</span></div>
+        <div class="stat"><b>@Model.Projects.Count</b><span>Projects</span></div>
+        <div class="stat"><b>@Model.Projects.Count(p => p.CourseCode == "DBMWEB1")</b><span>Lab activities</span></div>
+    </div>
+</section>

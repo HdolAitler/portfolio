@@ -1,8 +1,10 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Home";
+    ViewData["Page"] = "home";
 }
+<!-- The one-page portfolio. Each section is its own small file in Views/Home. -->
+<partial name="_Hero" model="Model" />
+<partial name="_About" />
+<partial name="_Education" />
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
