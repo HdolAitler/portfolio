@@ -1,49 +1,101 @@
-﻿<!DOCTYPE html>
+@{
+    // Editor pages are the controllers whose name starts with "Manage".
+    string controller = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    bool isEditor = controller.StartsWith("Manage");
+    bool signedIn = User.Identity?.IsAuthenticated == true;
+
+    // Each page can say what it is (ViewData["Page"]); the companion reacts to it.
+    string page = ViewData["Page"]?.ToString() ?? (isEditor ? "editor" : "page");
+}
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - portfolio</title>
-    <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <title>@ViewData["Title"] · @PersonalInfo.FullName</title>
+
+    <!-- Fonts: Orbitron for headings, Rajdhani for text (if offline, normal fonts are used). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/portfolio.styles.css" asp-append-version="true" />
 </head>
-<body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">portfolio</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
+<body class="@(isEditor ? "mode-editor" : "mode-viewer")" data-page="@(page)">
+
+    <!-- The animated red/violet polygon network behind everything (wwwroot/js/background.js). -->
+    <canvas id="bg-mesh" aria-hidden="true"></canvas>
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <!-- ===================== NAVIGATION BAR ===================== -->
+    <header class="topbar">
+        <a class="brand" href="/">
+            <span class="brand-mark">@PersonalInfo.Initials</span>
+            <span class="brand-text">//PORTFOLIO</span>
+        </a>
+
+        <button class="nav-toggle" type="button" aria-label="Open the menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="nav" aria-label="Main">
+            @if (isEditor)
+            {
+                <partial name="_EditorNav" />
+            }
+            else
+            {
+                <!-- data-section tells the companion which section was clicked. -->
+                <a href="/#home" data-section="home">Home</a>
+                <a href="/#about" data-section="about">About</a>
+                <a href="/#skills" data-section="skills">Skills</a>
+                <a href="/#education" data-section="education">Education</a>
+                <a href="/#courses" data-section="courses">Courses</a>
+                <a href="/#projects" data-section="projects">Projects</a>
+                <a href="/#contact" data-section="contact">Contact</a>
+            }
+
+            <!-- The link that switches between the viewer side and the editor side. -->
+            @if (isEditor)
+            {
+                <a class="mode-switch" href="/">◐ Viewer mode</a>
+            }
+            else
+            {
+                <a class="mode-switch" asp-controller="ManageCourses" asp-action="Index">◑ Editor mode</a>
+            }
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
+
+    <!-- ===================== TWO COLUMNS ===================== -->
+    <!-- Left: the portfolio information. Right: the companion. -->
+    <div class="shell">
+        <main class="content" id="top">
+            @if (TempData["Done"] != null)
+            {
+                <!-- A green "saved" message after add, edit or delete. -->
+                <div class="flash flash-ok" role="status" data-flash="ok">✔ @TempData["Done"]</div>
+            }
             @RenderBody()
         </main>
+
+        <!-- The companion (Viola) will live in this right column (commit 8). -->
+        <aside class="companion-dock" aria-hidden="true"></aside>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - portfolio - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
+    <footer class="footer">
+        <span>© @DateTime.Now.Year @PersonalInfo.FullName</span>
+        <span class="footer-sep">//</span>
+        <span>ASP.NET Core MVC · PostgreSQL on Supabase</span>
+        @if (signedIn)
+        {
+            <span class="footer-sep">//</span>
+            <span>signed in as editor</span>
+        }
     </footer>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/background.js" asp-append-version="true"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
