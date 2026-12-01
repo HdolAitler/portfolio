@@ -1,0 +1,190 @@
+<!--
+    VIOLA — my original companion character, drawn with SVG polygons.
+    Each body part is a <g> group with an id. companion.css moves the groups
+    for each pose, and companion.js chooses the pose (data-pose="...")
+    when you click a menu item, scroll to a section or open a page.
+
+    Poses: idle, wave, present, think, study, scan, call, cheer, alert.
+-->
+<div class="companion" id="companion" data-pose="idle" aria-live="polite">
+
+    <!-- Speech bubble: companion.js types the text into it. -->
+    <div class="companion-bubble" id="companion-bubble">
+        <span class="bubble-name">VIOLA://</span>
+        <span class="bubble-text" id="companion-text">Booting up...</span>
+    </div>
+
+    <svg class="companion-svg" viewBox="0 0 320 560" role="img" aria-label="Viola, an animated companion character">
+        <defs>
+            <linearGradient id="g-armor" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#b57bff" />
+                <stop offset="1" stop-color="#4c1d95" />
+            </linearGradient>
+            <linearGradient id="g-armor-dark" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#5b21b6" />
+                <stop offset="1" stop-color="#1e0838" />
+            </linearGradient>
+            <linearGradient id="g-coat" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#2a0b4a" />
+                <stop offset="1" stop-color="#120420" />
+            </linearGradient>
+            <linearGradient id="g-visor" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#ff2d55" />
+                <stop offset="0.5" stop-color="#e879f9" />
+                <stop offset="1" stop-color="#a855f7" />
+            </linearGradient>
+            <radialGradient id="g-core">
+                <stop offset="0" stop-color="#ffffff" />
+                <stop offset="0.4" stop-color="#ff5c7a" />
+                <stop offset="1" stop-color="#ff2d55" stop-opacity="0" />
+            </radialGradient>
+            <filter id="f-glow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="3" result="blur" />
+                <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+        </defs>
+
+        <!-- Hover pad under her feet -->
+        <g id="c-pad">
+            <ellipse cx="160" cy="526" rx="92" ry="15" class="pad-ring" />
+            <ellipse cx="160" cy="526" rx="60" ry="9" class="pad-ring pad-ring-inner" />
+        </g>
+
+        <!-- Shards that orbit around her (idle animation) -->
+        <g id="c-shards" class="shards">
+            <polygon points="40,210 52,196 56,214" />
+            <polygon points="270,160 284,170 268,178" />
+            <polygon points="262,360 276,352 278,370" />
+            <polygon points="54,400 66,392 62,410" />
+        </g>
+
+        <!-- PROPS: each is shown only in its pose -->
+        <!-- holo panel (present) -->
+        <g id="prop-panel" class="prop">
+            <polygon points="14,132 112,120 112,214 14,226" class="holo" />
+            <line x1="26" y1="148" x2="96" y2="140" class="holo-line" />
+            <line x1="26" y1="164" x2="84" y2="157" class="holo-line" />
+            <line x1="26" y1="180" x2="98" y2="171" class="holo-line" />
+            <polygon points="26,196 52,193 52,210 26,213" class="holo-fill" />
+        </g>
+        <!-- code glyph (think) -->
+        <g id="prop-code" class="prop">
+            <polyline points="222,80 208,94 222,108" class="glyph" />
+            <line x1="238" y1="76" x2="228" y2="112" class="glyph" />
+            <polyline points="244,80 258,94 244,108" class="glyph" />
+        </g>
+        <!-- scan beam (scan) -->
+        <g id="prop-beam" class="prop">
+            <polygon points="128,124 0,40 0,230" class="beam" />
+        </g>
+        <!-- signal arcs (call) -->
+        <g id="prop-signal" class="prop">
+            <path d="M 214 120 q 14 14 0 28" class="signal s1" />
+            <path d="M 226 110 q 24 24 0 48" class="signal s2" />
+            <path d="M 238 100 q 34 34 0 68" class="signal s3" />
+        </g>
+        <!-- warning mark (alert) -->
+        <g id="prop-alert" class="prop">
+            <polygon points="226,64 252,110 200,110" class="warn" />
+            <rect x="224" y="80" width="4" height="16" class="warn-mark" />
+            <rect x="224" y="100" width="4" height="4" class="warn-mark" />
+        </g>
+
+        <!-- ================= THE BODY (floats up and down) ================= -->
+        <g id="c-body">
+
+            <!-- Coat tails, behind the legs -->
+            <polygon points="130,300 104,430 122,418 134,462 148,330" fill="url(#g-coat)" class="edge-red" />
+            <polygon points="190,300 216,430 198,418 186,462 172,330" fill="url(#g-coat)" class="edge-red" />
+
+            <!-- Legs and boots -->
+            <g id="leg-l">
+                <polygon points="138,328 158,328 154,440 140,440" fill="url(#g-armor-dark)" />
+                <polygon points="134,440 158,440 160,480 126,480" fill="#1a0630" class="edge-violet" />
+                <polygon points="128,476 160,476 160,482 126,482" class="boot-light" />
+            </g>
+            <g id="leg-r">
+                <polygon points="162,328 182,328 180,440 166,440" fill="url(#g-armor-dark)" />
+                <polygon points="162,440 186,440 194,480 160,480" fill="#1a0630" class="edge-violet" />
+                <polygon points="160,476 192,476 194,482 160,482" class="boot-light" />
+            </g>
+
+            <!-- LEFT ARM (her right arm, on the left of the screen) -->
+            <g id="arm-l" class="arm">
+                <polygon points="122,200 138,200 132,262 120,262" fill="url(#g-armor)" />
+                <g id="fore-l" class="forearm">
+                    <polygon points="120,262 132,262 130,318 122,318" fill="url(#g-armor-dark)" />
+                    <polygon points="118,316 134,316 132,334 126,342 120,336" fill="#e9d5ff" />
+                    <line x1="121" y1="290" x2="131" y2="290" class="band-red" />
+                </g>
+            </g>
+
+            <!-- Torso -->
+            <g id="c-torso">
+                <polygon points="122,198 198,198 190,262 184,330 136,330 130,262" fill="url(#g-armor-dark)" class="edge-violet" />
+                <polygon points="122,198 160,198 160,262 130,262" fill="url(#g-armor)" opacity="0.85" />
+                <polygon points="160,198 198,198 190,262 160,262" fill="#3b0f6b" />
+                <polygon points="136,298 184,298 184,312 136,312" class="belt" />
+                <!-- glowing core in the chest -->
+                <circle cx="160" cy="236" r="16" fill="url(#g-core)" class="core-glow" />
+                <polygon points="160,226 168,236 160,246 152,236" class="core" />
+            </g>
+
+            <!-- Shoulder plates -->
+            <polygon points="106,194 134,186 138,214 112,224" fill="url(#g-armor)" class="edge-red" />
+            <polygon points="214,194 186,186 182,214 208,224" fill="#4c1d95" class="edge-red" />
+
+            <!-- RIGHT ARM (her left arm, on the right of the screen) -->
+            <g id="arm-r" class="arm">
+                <polygon points="182,200 198,200 200,262 188,262" fill="#4c1d95" />
+                <g id="fore-r" class="forearm">
+                    <polygon points="188,262 200,262 198,318 190,318" fill="url(#g-armor-dark)" />
+                    <polygon points="186,316 202,316 200,336 194,342 188,334" fill="#e9d5ff" />
+                    <line x1="189" y1="290" x2="199" y2="290" class="band-red" />
+                </g>
+            </g>
+
+            <!-- data pad (study): in front of her, held by both hands -->
+            <g id="prop-pad" class="prop">
+                <polygon points="122,270 198,262 202,306 126,314" class="pad" />
+                <line x1="134" y1="280" x2="188" y2="274" class="holo-line" />
+                <line x1="135" y1="290" x2="176" y2="286" class="holo-line" />
+                <line x1="136" y1="300" x2="190" y2="294" class="holo-line" />
+            </g>
+
+            <!-- Neck -->
+            <polygon points="152,168 168,168 170,196 150,196" fill="#c4b5fd" />
+
+            <!-- HEAD (tilts toward the mouse) -->
+            <g id="c-head">
+                <!-- side fins -->
+                <polygon points="126,118 98,100 128,136" fill="url(#g-armor)" class="edge-red" />
+                <polygon points="194,118 222,100 192,136" fill="#4c1d95" class="edge-red" />
+                <!-- crest -->
+                <polygon points="150,88 144,58 160,84" class="crest" />
+                <polygon points="158,84 162,46 170,86" class="crest" />
+                <polygon points="168,88 180,62 176,92" class="crest" />
+                <!-- face (lower half) -->
+                <polygon points="134,140 186,140 180,166 160,180 140,166" fill="#ede4ff" />
+                <polygon points="160,140 186,140 180,166 160,180" fill="#d8c8f8" />
+                <!-- mouth: a line, or a smile in some poses -->
+                <line id="mouth-flat" x1="154" y1="162" x2="166" y2="162" class="mouth" />
+                <path id="mouth-smile" d="M 152 160 Q 160 168 168 160" class="mouth" />
+                <!-- helmet -->
+                <polygon points="124,128 134,94 160,82 186,94 196,128 186,142 134,142" fill="url(#g-armor)" class="edge-violet" />
+                <polygon points="160,82 186,94 196,128 186,142 160,142" fill="#3b0f6b" opacity="0.65" />
+                <!-- visor and eyes -->
+                <polygon points="128,116 192,116 188,138 132,138" fill="url(#g-visor)" filter="url(#f-glow)" class="visor" />
+                <g id="c-eyes">
+                    <rect x="141" y="124" width="12" height="5" rx="1" class="eye" />
+                    <rect x="167" y="124" width="12" height="5" rx="1" class="eye" />
+                </g>
+                <rect x="128" y="116" width="6" height="22" class="visor-scan" />
+            </g>
+        </g>
+    </svg>
+
+    <div class="companion-plate">
+        <span>VIOLA</span> <small>companion unit · click me</small>
+    </div>
+</div>

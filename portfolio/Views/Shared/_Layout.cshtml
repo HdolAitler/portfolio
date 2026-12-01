@@ -20,6 +20,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/companion.css" asp-append-version="true" />
 </head>
 <body class="@(isEditor ? "mode-editor" : "mode-viewer")" data-page="@(page)">
 
@@ -79,8 +80,10 @@
             @RenderBody()
         </main>
 
-        <!-- The companion (Viola) will live in this right column (commit 8). -->
-        <aside class="companion-dock" aria-hidden="true"></aside>
+        <!-- The companion lives in Views/Shared/_Companion.cshtml. -->
+        <aside class="companion-dock" aria-label="Companion">
+            <partial name="_Companion" />
+        </aside>
     </div>
 
     <footer class="footer">
@@ -97,6 +100,7 @@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/js/background.js" asp-append-version="true"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/companion.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

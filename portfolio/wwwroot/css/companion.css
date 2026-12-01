@@ -1,0 +1,200 @@
+/* =====================================================================
+   companion.css · Viola, the interactive companion on the right side
+   ---------------------------------------------------------------------
+   How the poses work:
+   companion.js sets  <div id="companion" data-pose="wave">  and the
+   rules below rotate her arm, forearm and head groups for that pose.
+   "transition" makes every change move smoothly instead of jumping.
+
+   The numbers in transform-origin are points in the SVG drawing
+   (viewBox 0 0 320 560): the shoulder, the elbow or the neck.
+   ===================================================================== */
+
+/* ---------- The column on the right ---------- */
+.companion-dock {
+    position: sticky;
+    top: var(--topbar-h);
+    height: calc(100vh - var(--topbar-h));
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: 12px;
+}
+
+.companion {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+}
+
+.companion-svg {
+    width: 100%;
+    max-width: 380px;
+    max-height: calc(100vh - var(--topbar-h) - 190px);
+    overflow: visible;
+    filter: drop-shadow(0 0 18px rgba(168, 85, 247, .35));
+}
+
+/* ---------- Speech bubble ---------- */
+.companion-bubble {
+    position: relative;
+    width: 100%;
+    min-height: 74px;
+    margin-bottom: 8px;
+    padding: 12px 16px;
+    background: rgba(20, 7, 36, .9);
+    border: 1px solid var(--violet);
+    box-shadow: var(--glow-violet);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), 60% calc(100% - 12px), 55% 100%, 50% calc(100% - 12px), 0 calc(100% - 12px));
+    padding-bottom: 22px;
+    font-size: 16px;
+    line-height: 1.4;
+}
+.bubble-name { display: block; font-family: var(--font-head); font-size: 11px; letter-spacing: .25em; color: var(--red); }
+.bubble-text::after { content: "▌"; color: var(--violet); animation: caret 1s steps(1) infinite; margin-left: 2px; }
+@keyframes caret { 50% { opacity: 0; } }
+
+.companion-plate { margin-top: 2px; font-family: var(--font-head); font-size: 13px; letter-spacing: .3em; color: var(--lilac); text-align: center; }
+.companion-plate small { display: block; font-size: 9px; letter-spacing: .25em; color: var(--muted); }
+
+/* ---------- Colors of the drawing ---------- */
+.edge-red    { stroke: #ff2d55; stroke-width: 1.2; stroke-linejoin: round; }
+.edge-violet { stroke: #c084fc; stroke-width: 1; stroke-linejoin: round; }
+.crest       { fill: #ff2d55; filter: drop-shadow(0 0 4px #ff2d55); }
+.belt        { fill: #ff2d55; opacity: .85; }
+.band-red    { stroke: #ff2d55; stroke-width: 3; }
+.boot-light  { fill: #e879f9; filter: drop-shadow(0 0 5px #e879f9); }
+.core        { fill: #fff; }
+.eye         { fill: #fff; transform-box: fill-box; transform-origin: center; transition: transform .08s; }
+.mouth       { stroke: #6b21a8; stroke-width: 2; fill: none; stroke-linecap: round; }
+.visor-scan  { fill: rgba(255, 255, 255, .55); animation: visor-scan 2.6s linear infinite; }
+.pad-ring    { fill: none; stroke: #a855f7; stroke-width: 2; filter: drop-shadow(0 0 6px #a855f7); animation: pad-pulse 2.4s ease-in-out infinite; transform-origin: 160px 526px; }
+.pad-ring-inner { stroke: #ff2d55; animation-delay: -1.2s; }
+.shards polygon { fill: #a855f7; opacity: .75; }
+.shards polygon:nth-child(even) { fill: #ff2d55; }
+
+/* props (hidden until their pose) */
+.prop        { opacity: 0; transition: opacity .4s ease, transform .5s ease; transform: scale(.9); transform-origin: 160px 280px; pointer-events: none; }
+.holo        { fill: rgba(168, 85, 247, .18); stroke: #c084fc; stroke-width: 1.5; }
+.holo-line   { stroke: #e9d5ff; stroke-width: 2; opacity: .8; }
+.holo-fill   { fill: rgba(255, 45, 85, .55); }
+.pad         { fill: #1e0838; stroke: #e879f9; stroke-width: 2; }
+.glyph       { fill: none; stroke: #ff2d55; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 5px #ff2d55); }
+.beam        { fill: rgba(232, 121, 249, .16); stroke: rgba(232, 121, 249, .5); stroke-width: 1; animation: beam 1.4s ease-in-out infinite; }
+.signal      { fill: none; stroke: #e879f9; stroke-width: 3; stroke-linecap: round; animation: signal 1.2s ease-in-out infinite; }
+.signal.s2   { animation-delay: .2s; }
+.signal.s3   { animation-delay: .4s; }
+.warn        { fill: rgba(255, 45, 85, .25); stroke: #ff2d55; stroke-width: 3; stroke-linejoin: round; }
+.warn-mark   { fill: #ff2d55; }
+
+/* ---------- Moving parts: where each one turns ---------- */
+#c-body  { animation: float 4.2s ease-in-out infinite; }
+#c-shards { transform-origin: 160px 300px; animation: orbit 40s linear infinite; }
+#c-head  { transform-origin: 160px 176px; transform: rotate(calc(var(--pose-head, 0deg) + var(--look, 0deg))); transition: transform .6s ease; }
+#arm-l   { transform-origin: 130px 204px; }
+#fore-l  { transform-origin: 126px 262px; }
+#arm-r   { transform-origin: 190px 204px; }
+#fore-r  { transform-origin: 194px 262px; }
+.arm, .forearm { transition: transform .75s cubic-bezier(.34, 1.4, .64, 1); }
+#mouth-smile { opacity: 0; transition: opacity .3s; }
+#mouth-flat  { transition: opacity .3s; }
+
+/* Blinking: companion.js adds .blink for a moment every few seconds. */
+.companion.blink .eye { transform: scaleY(.1); }
+
+/* ---------- IDLE (the default pose): arms relaxed, breathing ---------- */
+.companion #arm-l  { transform: rotate(7deg); }
+.companion #fore-l { transform: rotate(-10deg); }
+.companion #arm-r  { transform: rotate(-7deg); }
+.companion #fore-r { transform: rotate(10deg); }
+
+/* ---------- WAVE (Home): right arm up, forearm waving ---------- */
+.companion[data-pose="wave"] #arm-r  { transform: rotate(-145deg); }
+.companion[data-pose="wave"] #fore-r { animation: wave .6s ease-in-out infinite alternate; }
+.companion[data-pose="wave"] { --pose-head: -5deg; }
+
+/* ---------- PRESENT (About, Projects): left arm points at a hologram ---------- */
+.companion[data-pose="present"] #arm-l  { transform: rotate(68deg); }
+.companion[data-pose="present"] #fore-l { transform: rotate(52deg); }
+.companion[data-pose="present"] #prop-panel { opacity: 1; transform: none; }
+.companion[data-pose="present"] { --pose-head: -9deg; }
+
+/* ---------- THINK (Skills): hand to chin, code symbol above ---------- */
+.companion[data-pose="think"] #arm-r  { transform: rotate(30deg); }
+.companion[data-pose="think"] #fore-r { transform: rotate(138deg); }
+.companion[data-pose="think"] #prop-code { opacity: 1; transform: none; animation: bob 1.6s ease-in-out infinite; }
+.companion[data-pose="think"] { --pose-head: 7deg; }
+
+/* ---------- STUDY (Education, Editor): holds a data pad ---------- */
+.companion[data-pose="study"] #arm-l  { transform: rotate(-4deg); }
+.companion[data-pose="study"] #fore-l { transform: rotate(-62deg); }
+.companion[data-pose="study"] #arm-r  { transform: rotate(4deg); }
+.companion[data-pose="study"] #fore-r { transform: rotate(62deg); }
+.companion[data-pose="study"] #prop-pad { opacity: 1; transform: none; }
+.companion[data-pose="study"] { --pose-head: 10deg; }
+
+/* ---------- SCAN (Courses, 404): hand at the visor, beam to the left ---------- */
+.companion[data-pose="scan"] #arm-l  { transform: rotate(40deg); }
+.companion[data-pose="scan"] #fore-l { transform: rotate(160deg); }
+.companion[data-pose="scan"] #prop-beam { opacity: 1; transform: none; }
+.companion[data-pose="scan"] { --pose-head: -6deg; }
+
+/* ---------- CALL (Contact): hand at the ear, signal waves ---------- */
+.companion[data-pose="call"] #arm-r  { transform: rotate(-22deg); }
+.companion[data-pose="call"] #fore-r { transform: rotate(-160deg); }
+.companion[data-pose="call"] #prop-signal { opacity: 1; transform: none; }
+.companion[data-pose="call"] { --pose-head: 6deg; }
+
+/* ---------- CHEER (something was saved): both arms up, jumping ---------- */
+.companion[data-pose="cheer"] #arm-l  { transform: rotate(150deg); }
+.companion[data-pose="cheer"] #fore-l { transform: rotate(-15deg); }
+.companion[data-pose="cheer"] #arm-r  { transform: rotate(-150deg); }
+.companion[data-pose="cheer"] #fore-r { transform: rotate(15deg); }
+.companion[data-pose="cheer"] #c-body { animation: jump .55s ease-in-out infinite alternate; }
+
+/* ---------- ALERT (a form has errors): shaking, red visor ---------- */
+.companion[data-pose="alert"] #arm-l  { transform: rotate(24deg); }
+.companion[data-pose="alert"] #fore-l { transform: rotate(-70deg); }
+.companion[data-pose="alert"] #arm-r  { transform: rotate(-24deg); }
+.companion[data-pose="alert"] #fore-r { transform: rotate(70deg); }
+.companion[data-pose="alert"] #c-body { animation: shake .45s ease-in-out 3, float 4.2s ease-in-out 1.35s infinite; }
+.companion[data-pose="alert"] .visor { fill: #ff2d55; }
+.companion[data-pose="alert"] #prop-alert { opacity: 1; transform: none; animation: bob .8s ease-in-out infinite; }
+
+/* Happy poses smile. */
+.companion[data-pose="wave"] #mouth-smile,
+.companion[data-pose="cheer"] #mouth-smile,
+.companion[data-pose="present"] #mouth-smile,
+.companion[data-pose="call"] #mouth-smile { opacity: 1; }
+.companion[data-pose="wave"] #mouth-flat,
+.companion[data-pose="cheer"] #mouth-flat,
+.companion[data-pose="present"] #mouth-flat,
+.companion[data-pose="call"] #mouth-flat { opacity: 0; }
+
+/* A short glitch flash each time the pose changes (companion.js adds .switching). */
+.companion.switching .companion-svg { animation: glitch-pose .35s steps(2) 1; }
+
+/* ---------- Keyframes ---------- */
+@keyframes float      { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes jump       { from { transform: translateY(0); } to { transform: translateY(-26px); } }
+@keyframes shake      { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@keyframes wave       { from { transform: rotate(-22deg); } to { transform: rotate(26deg); } }
+@keyframes bob        { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes orbit      { to { transform: rotate(360deg); } }
+@keyframes visor-scan { 0% { transform: translateX(0); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateX(56px); opacity: 0; } }
+@keyframes pad-pulse  { 0%, 100% { transform: scale(1); opacity: .9; } 50% { transform: scale(1.08); opacity: .4; } }
+@keyframes beam       { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+@keyframes signal     { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
+@keyframes glitch-pose {
+    0%   { transform: translate(3px, 0); filter: drop-shadow(-4px 0 0 #ff2d55) drop-shadow(4px 0 0 #a855f7); }
+    50%  { transform: translate(-3px, 0); filter: drop-shadow(4px 0 0 #ff2d55) drop-shadow(-4px 0 0 #a855f7); }
+    100% { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #c-body, #c-shards, .pad-ring, .visor-scan { animation: none !important; }
+}
+
