@@ -18,7 +18,7 @@ INSERT INTO portfolio.course (code, title, description, school_year) VALUES
  'I learned to design PostgreSQL databases and to build web applications on top of them with C# and ASP.NET Core MVC. I connected to a Supabase database, wrote safe parameterized SQL, handled database errors, validated input and used transactions.',
  '2026-2027'),
 ('PROGIT2', 'Programming',
- 'I learned the fundamentals of Python programming. I practiced for loops, nested loops and other repetition statements, and used them to build my problem-solving and programming logic.',
+ 'I learned the fundamentals of Java programming. I practiced for loops, nested loops and other repetition statements, and used them to build my problem-solving and programming logic.',
  '2026-2027');
 
 -- ---------------- Projects ----------------
@@ -46,32 +46,32 @@ FROM portfolio.course WHERE code = 'SITNET2';
 
 INSERT INTO portfolio.project (course_id, title, summary, technologies, video_url, completed_on)
 SELECT course_id, 'Loop and Pattern Programs',
- 'Python exercises with for loops and nested loops: number patterns, star triangles and multiplication tables. They trained me to plan the logic of a program before writing it.',
- 'Python',
+ 'Java exercises with for loops and nested loops: number patterns, star triangles and multiplication tables. They trained me to plan the logic of a program before writing it.',
+ 'Java',
  NULL, NULL
 FROM portfolio.course WHERE code = 'PROGIT2';
 
 -- ---------------- Project images ----------------
 INSERT INTO portfolio.project_image (project_id, image_url, sort_order)
-SELECT project_id, 'https://placehold.co/960x540/12051f/c084fc/png?text=Library+System+1+-+Books', 1
+SELECT project_id, 'https://lrptgdhkxkmtagffbwxl.supabase.co/storage/v1/object/public/portfolio/dbmweb1-git-push-force.jpg', 1
 FROM portfolio.project WHERE title LIKE 'Library System 1%';
 INSERT INTO portfolio.project_image (project_id, image_url, sort_order)
 SELECT project_id, 'https://placehold.co/960x540/12051f/ff3b5c/png?text=Library+System+1+-+Members', 2
 FROM portfolio.project WHERE title LIKE 'Library System 1%';
 
 INSERT INTO portfolio.project_image (project_id, image_url, sort_order)
-SELECT project_id, 'https://placehold.co/960x540/12051f/c084fc/png?text=Library+System+2+-+Loans', 1
+SELECT project_id, 'https://lrptgdhkxkmtagffbwxl.supabase.co/storage/v1/object/public/portfolio/dbmweb1-frontend-backend.jpg', 1
 FROM portfolio.project WHERE title LIKE 'Library System 2%';
 INSERT INTO portfolio.project_image (project_id, image_url, sort_order)
 SELECT project_id, 'https://placehold.co/960x540/12051f/ff3b5c/png?text=Library+System+2+-+Validation', 2
 FROM portfolio.project WHERE title LIKE 'Library System 2%';
 
 INSERT INTO portfolio.project_image (project_id, image_url, sort_order)
-SELECT project_id, 'https://placehold.co/960x540/12051f/c084fc/png?text=Router+and+Switch+Lab', 1
+SELECT project_id, 'https://lrptgdhkxkmtagffbwxl.supabase.co/storage/v1/object/public/portfolio/sitnet2-cisco.webp', 1
 FROM portfolio.project WHERE title = 'Router and Switch Configuration';
 
 INSERT INTO portfolio.project_image (project_id, image_url, sort_order)
-SELECT project_id, 'https://placehold.co/960x540/12051f/c084fc/png?text=Nested+Loops+in+Python', 1
+SELECT project_id, 'https://lrptgdhkxkmtagffbwxl.supabase.co/storage/v1/object/public/portfolio/progit2-java-hello-world.png', 1
 FROM portfolio.project WHERE title = 'Loop and Pattern Programs';
 
 -- ---------------- One sample message ----------------

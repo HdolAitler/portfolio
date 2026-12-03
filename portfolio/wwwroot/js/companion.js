@@ -20,7 +20,7 @@
     const reactions = {
         home:      { pose: "wave",    say: `Hi! I'm ${NAME}, your guide. Click the menu and I'll show you around.` },
         about:     { pose: "present", say: "Meet the developer: an IT student who likes databases, web systems and networks." },
-        skills:    { pose: "think",   say: "Scanning the skill tree... C#, SQL, Python and Cisco. Nice stack!" },
+        skills:    { pose: "think",   say: "Scanning the skill tree... C#, SQL, Java and Cisco. Nice stack!" },
         education: { pose: "study",   say: "Education records loaded. Learning never stops here." },
         courses:   { pose: "scan",    say: "These courses come straight from the PostgreSQL database. Click one to open it." },
         projects:  { pose: "present", say: "Project files! Open one to see its images and its video." },

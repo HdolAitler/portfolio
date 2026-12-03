@@ -13,14 +13,12 @@ public static class PersonalInfo
     public const string Initials   = "HD";
     public const string Tagline    = "IT student · Web & database developer · Network builder";
 
-    public const string Program    = "[Your program, e.g. Bachelor of Science in Information Technology]";
-    public const string School     = "[Your school's name]";
-    public const string YearLevel  = "[Year level, e.g. 2nd year]";
-    public const string Location   = "[City, Philippines]";
+    public const string Program    = "Bachelor of Science in Information Technology (BSIT)";
+    public const string School     = "University of Baguio";
+    public const string YearLevel  = "1st year";
+    public const string Location   = "Baguio City, Philippines";
 
-    public const string Email      = "[your.email@example.com]";
-    public const string GitHubUser = "[your-github-username]";
-    public const string GitHubUrl  = "https://github.com/[your-github-username]";
-    public const string FacebookUrl = "https://facebook.com/[your-profile]";
-    public const string LinkedInUrl = "https://linkedin.com/in/[your-profile]";
+    public const string Email      = "20243960@s.ubaguio.edu";
+    public const string GitHubUser = "HdolAitler";
+    public const string GitHubUrl  = "https://github.com/HdolAitler";
 }
