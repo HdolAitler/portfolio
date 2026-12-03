@@ -361,6 +361,17 @@ h1, h2, h3, h4 { font-family: var(--font-head); letter-spacing: .04em; margin: 0
 .gallery a { display: block; border: 1px solid var(--line); clip-path: var(--cut); overflow: hidden; }
 .gallery img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .4s ease; }
 .gallery a:hover img { transform: scale(1.06); }
+
+/* The larger view of a screenshot (a <dialog>, opened by site.js). */
+.lightbox { max-width: 92vw; max-height: 92vh; padding: 0; overflow: visible; background: var(--bg); border: 1px solid var(--violet); box-shadow: var(--glow-violet); }
+.lightbox::backdrop { background: rgba(7, 3, 13, .88); }
+.lightbox img { display: block; max-width: 92vw; max-height: 92vh; object-fit: contain; }
+.lightbox-close {
+    position: absolute; top: -14px; right: -14px; width: 34px; height: 34px;
+    border: 1px solid var(--red); border-radius: 50%; background: var(--bg); color: #fff;
+    font-size: 16px; cursor: pointer; box-shadow: 0 0 10px rgba(255, 45, 85, .6);
+}
+.lightbox-close:hover { background: var(--red); }
 .video-frame { position: relative; width: 100%; max-width: 800px; aspect-ratio: 16 / 9; border: 1px solid var(--violet); box-shadow: var(--glow-violet); }
 .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .meta-row { display: flex; flex-wrap: wrap; gap: 10px 22px; color: var(--muted); font-size: 16px; margin: 6px 0 18px; }

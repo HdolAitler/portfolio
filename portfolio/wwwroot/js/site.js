@@ -47,4 +47,23 @@
         }, { rootMargin: "-45% 0px -50% 0px" });     // "in the middle of the screen"
         sections.forEach((s) => sectionObserver.observe(s));
     }
+
+    // 4. Screenshots: show a bigger copy on this page instead of opening another tab.
+    const lightbox = document.getElementById("lightbox");
+    if (lightbox && typeof lightbox.showModal === "function") {
+        const bigImage = lightbox.querySelector("img");
+        document.querySelectorAll("a[data-lightbox]").forEach((link) => {
+            link.addEventListener("click", (e) => {
+                e.preventDefault();                          // do not leave the page
+                const small = link.querySelector("img");
+                bigImage.src = link.href;
+                bigImage.alt = small ? small.alt : "";
+                lightbox.showModal();
+            });
+        });
+        // Close with the ✕ button, or by clicking the dark area around the picture.
+        // (The Esc key closes a <dialog> by itself.)
+        lightbox.querySelector(".lightbox-close").addEventListener("click", () => lightbox.close());
+        lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.close(); });
+    }
 })();

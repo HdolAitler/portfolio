@@ -45,11 +45,18 @@
         <div class="gallery">
             @foreach (var image in Model.Images)
             {
-                <a href="@image.ImageUrl" target="_blank" rel="noopener">
+                <!-- Clicking opens the larger view below (site.js), on this same page. -->
+                <a href="@image.ImageUrl" data-lightbox>
                     <img src="@image.ImageUrl" alt="@Model.Title, image @image.SortOrder" loading="lazy" />
                 </a>
             }
         </div>
+
+        <!-- The larger view of one screenshot. Close it with ✕, the Esc key, or a click outside the picture. -->
+        <dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+            <button class="lightbox-close" type="button" aria-label="Close">✕</button>
+            <img src="" alt="" />
+        </dialog>
     }
 </section>
 
